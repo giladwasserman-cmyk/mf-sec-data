@@ -1,0 +1,4 @@
+2025q1	2025q1.zip	127765057	subs=6231	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3658551	kept=677077
+2025q2	2025q2.zip	78973768	subs=7009	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3409930	kept=635755
+2025q3	2025q3.zip	127842298	subs=6541	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3720081	kept=768868
+2025q4	2025q4.zip	65830170	subs=6304	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3832977	kept=800177

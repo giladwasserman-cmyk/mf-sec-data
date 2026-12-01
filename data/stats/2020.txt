@@ -1,0 +1,4 @@
+2020q1	2020q1.zip	96584608	subs=5816	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3099352	kept=703691
+2020q2	2020q2.zip	82008710	subs=6561	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2562710	kept=589690
+2020q3	2020q3.zip	87582976	subs=6302	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2868109	kept=736533
+2020q4	2020q4.zip	89811373	subs=6260	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2963091	kept=753865

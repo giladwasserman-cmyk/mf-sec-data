@@ -1,0 +1,4 @@
+2015q1	2015q1.zip	98944359	subs=6995	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3322479	kept=719270
+2015q2	2015q2.zip	78908272	subs=8212	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2588598	kept=584658
+2015q3	2015q3.zip	82751989	subs=7455	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2780346	kept=640940
+2015q4	2015q4.zip	83007568	subs=7234	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2780517	kept=634338

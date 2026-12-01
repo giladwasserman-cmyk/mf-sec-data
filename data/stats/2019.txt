@@ -1,0 +1,4 @@
+2019q1	2019q1.zip	95895180	subs=5708	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3072555	kept=691385
+2019q2	2019q2.zip	90155728	subs=7232	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2816279	kept=648914
+2019q3	2019q3.zip	89829588	subs=6274	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2957329	kept=758238
+2019q4	2019q4.zip	98753299	subs=6211	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3094866	kept=790987

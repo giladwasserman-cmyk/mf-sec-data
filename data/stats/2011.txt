@@ -1,0 +1,4 @@
+2011q1	2011q1.zip	19615544	subs=1499	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=690483	kept=123353
+2011q2	2011q2.zip	15001310	subs=1705	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=498885	kept=103122
+2011q3	2011q3.zip	57941919	subs=7102	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2025154	kept=455108
+2011q4	2011q4.zip	64306658	subs=7585	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2227859	kept=498839

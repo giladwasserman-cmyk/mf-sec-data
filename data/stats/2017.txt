@@ -1,0 +1,4 @@
+2017q1	2017q1.zip	92433981	subs=6270	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3095513	kept=667385
+2017q2	2017q2.zip	71429748	subs=7226	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2321869	kept=522494
+2017q3	2017q3.zip	74356472	subs=6508	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2475254	kept=571858
+2017q4	2017q4.zip	76051784	subs=6549	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2518948	kept=576410
