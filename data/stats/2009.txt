@@ -1,4 +1,4 @@
 2009q1	2009q1.zip	13540	subs=0	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=0	kept=0
 2009q2	2009q2.zip	144894	subs=22	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3999	kept=860
-2009q3	2009q3.zip	3544077	subs=435	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=126650	kept=23489
-2009q4	2009q4.zip	4050938	subs=484	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=146335	kept=26733
+2009q3	2009q3.zip	3544077	subs=435	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=126650	kept=23505
+2009q4	2009q4.zip	4050938	subs=484	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=146335	kept=26749

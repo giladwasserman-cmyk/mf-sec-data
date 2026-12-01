@@ -1,4 +1,4 @@
-2021q1	2021q1.zip	97900752	subs=6316	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3072093	kept=684257
-2021q2	2021q2.zip	90864175	subs=7810	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2833915	kept=654808
-2021q3	2021q3.zip	97252395	subs=7499	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3172372	kept=806928
-2021q4	2021q4.zip	102642081	subs=7556	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3389370	kept=867964
+2021q1	2021q1.zip	97900752	subs=6316	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3072093	kept=684441
+2021q2	2021q2.zip	90864175	subs=7810	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2833915	kept=655021
+2021q3	2021q3.zip	97252395	subs=7499	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3172372	kept=807112
+2021q4	2021q4.zip	102642081	subs=7556	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3389370	kept=868137
