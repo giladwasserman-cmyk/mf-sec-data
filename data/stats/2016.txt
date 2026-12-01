@@ -1,4 +1,4 @@
-2016q1	2016q1.zip	95470843	subs=6532	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3174261	kept=684091
-2016q2	2016q2.zip	73848835	subs=7518	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2394508	kept=541038
-2016q3	2016q3.zip	71116399	subs=6139	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2370332	kept=543858
-2016q4	2016q4.zip	79400707	subs=6752	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2627253	kept=598366
+2016q1	2016q1.zip	95470843	subs=6532	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3174261	kept=684650
+2016q2	2016q2.zip	73848835	subs=7518	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2394508	kept=541761
+2016q3	2016q3.zip	71116399	subs=6139	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2370332	kept=544505
+2016q4	2016q4.zip	79400707	subs=6752	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=2627253	kept=598943

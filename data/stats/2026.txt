@@ -1,4 +1,4 @@
-2026q1	2026q1.zip	85259424	subs=6169	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3690955	kept=640872
-2026q2	2026q2.zip	60419016	subs=7714	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3608711	kept=634668
-2026q3	2026q3.zip	65148008	subs=6516	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3905397	kept=769981
+2026q1	2026q1.zip	85259424	subs=6169	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3690955	kept=641236
+2026q2	2026q2.zip	60419016	subs=7714	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3608711	kept=635117
+2026q3	2026q3.zip	65148008	subs=6516	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3905397	kept=770391
 2026q4	missing

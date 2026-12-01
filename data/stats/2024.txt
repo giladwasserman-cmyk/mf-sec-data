@@ -1,4 +1,4 @@
-2024q1	2024q1.zip	124336804	subs=6028	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3428694	kept=654815
-2024q2	2024q2.zip	119119954	subs=7675	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3426170	kept=682143
-2024q3	2024q3.zip	118280418	subs=6699	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3521878	kept=771342
-2024q4	2024q4.zip	122932548	subs=6491	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3705078	kept=809505
+2024q1	2024q1.zip	124336804	subs=6028	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3428694	kept=655171
+2024q2	2024q2.zip	119119954	subs=7675	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3426170	kept=682605
+2024q3	2024q3.zip	118280418	subs=6699	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3521878	kept=771772
+2024q4	2024q4.zip	122932548	subs=6491	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3705078	kept=809942

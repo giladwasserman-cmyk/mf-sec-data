@@ -1,4 +1,4 @@
-2022q1	2022q1.zip	103669919	subs=7237	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3264632	kept=716224
-2022q2	2022q2.zip	97089251	subs=8509	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3047158	kept=700819
-2022q3	2022q3.zip	97589396	subs=7474	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3229151	kept=841323
-2022q4	2022q4.zip	111091525	subs=7280	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3543392	kept=876445
+2022q1	2022q1.zip	103669919	subs=7237	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3264632	kept=716657
+2022q2	2022q2.zip	97089251	subs=8509	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3047158	kept=701214
+2022q3	2022q3.zip	97589396	subs=7474	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3229151	kept=841670
+2022q4	2022q4.zip	111091525	subs=7280	numcols=adsh,tag,version,ddate,qtrs,uom,segments,coreg,value,footnote	numrows=3543392	kept=876875
