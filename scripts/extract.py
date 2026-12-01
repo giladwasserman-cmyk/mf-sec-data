@@ -43,6 +43,8 @@ TAGS = {
     "PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization",
     "PropertyPlantAndEquipmentGross",
     "AccumulatedDepreciationDepletionAndAmortizationPropertyPlantAndEquipment",
+    "OilAndGasPropertyFullCostMethodNet", "OilAndGasPropertySuccessfulEffortMethodNet",
+    "MineralPropertiesNet",
     # company value
     "LongTermDebtNoncurrent", "LongTermDebt", "LongTermDebtAndCapitalLeaseObligations",
     "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
