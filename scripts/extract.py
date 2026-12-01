@@ -64,6 +64,7 @@ TAGS = {
     "Assets", "Liabilities", "StockholdersEquity", "LiabilitiesAndStockholdersEquity",
     "NetIncomeLoss", "DepreciationDepletionAndAmortization",
 }
+PREFIXES = ("OilAndGasProperty", "CapitalizedCostsOilAndGas", "MineralProperties")
 SUB_COLS = ["adsh", "cik", "name", "sic", "countryba", "stprba", "form", "period",
             "fy", "fp", "filed", "accepted", "prevrpt", "afs", "fye", "instance"]
 NUM_COLS = ["adsh", "tag", "version", "ddate", "qtrs", "uom", "segments", "coreg", "value"]
@@ -139,7 +140,7 @@ def do_quarter(q, out, ua):
             f.write("\t".join(NUM_COLS) + "\n")
             for row in it:
                 total += 1
-                if len(row) > ti and row[ti] in TAGS:
+                if len(row) > ti and (row[ti] in TAGS or row[ti].startswith(PREFIXES)):
                     f.write("\t".join(row[i] if i is not None and i < len(row) else "" for i in idx) + "\n")
                     kept += 1
         stats += [f"numrows={total}", f"kept={kept}"]
