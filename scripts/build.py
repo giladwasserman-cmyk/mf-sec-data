@@ -17,6 +17,9 @@ from collections import defaultdict
 
 FORMS = {"10-K", "10-Q", "10-K/A", "10-Q/A", "10-KT", "10-QT", "10-KT/A", "10-QT/A"}
 CLASS_SEG = re.compile(r"^ClassOfStock=[^;=]+;$")
+# Data-check fixes, 1 December 2026 (see the rules doc)
+LP_NAME = re.compile(r"\bL\.?\s?P\.?$")
+MIN_ASSETS = 1e7   # total assets below $10M: the filing's scale is wrong
 
 BAL = {  # balance-sheet tags used (qtrs 0, at the filing's period date)
     "AssetsCurrent", "LiabilitiesCurrent",
@@ -32,6 +35,14 @@ BAL = {  # balance-sheet tags used (qtrs 0, at the filing's period date)
     "PropertyPlantAndEquipmentNet",
     "PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization",
     "PropertyPlantAndEquipmentGross", "AccumulatedDepreciationDepletionAndAmortizationPropertyPlantAndEquipment",
+    "OilAndGasPropertyFullCostMethodNet", "OilAndGasPropertySuccessfulEffortMethodNet", "MineralPropertiesNet",
+    "CapitalizedCostsOilAndGasProducingActivitiesNet", "OilAndGasPropertyTotalEvaluatedPropertiesNet",
+    "OilAndGasPropertyFullCostMethodGross", "OilAndGasPropertyFullCostMethodAccumulatedDepletionAndImpairment",
+    "OilAndGasPropertyFullCostMethodDepletion",
+    "OilAndGasPropertySuccessfulEffortMethodGross",
+    "OilAndGasPropertySuccessfulEffortMethodAccumulatedDepreciationDepletionAndAmortization",
+    "OilAndGasPropertySuccessfulEffortMethodAccumulatedDepreciationDepletionAmortizationAndImpairment",
+    "Assets",
     "LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations", "LongTermDebt",
     "LongTermNotesPayable", "SeniorNotes", "ConvertibleNotesPayable", "ConvertibleLongTermNotesPayable",
     "OtherLongTermDebtNoncurrent", "LongTermLineOfCredit",
@@ -155,6 +166,26 @@ def balance(b, cl):
     if nppe is None and "PropertyPlantAndEquipmentGross" in b:
         nppe = b["PropertyPlantAndEquipmentGross"] - b.get(
             "AccumulatedDepreciationDepletionAndAmortizationPropertyPlantAndEquipment", 0.0)
+    og = []
+    full = pick(b, "OilAndGasPropertyFullCostMethodNet")
+    if full is None and "OilAndGasPropertyFullCostMethodGross" in b:
+        full = b["OilAndGasPropertyFullCostMethodGross"] - abs(pick(
+            b, "OilAndGasPropertyFullCostMethodAccumulatedDepletionAndImpairment",
+            "OilAndGasPropertyFullCostMethodDepletion") or 0.0)
+    se = pick(b, "OilAndGasPropertySuccessfulEffortMethodNet")
+    if se is None and "OilAndGasPropertySuccessfulEffortMethodGross" in b:
+        se = b["OilAndGasPropertySuccessfulEffortMethodGross"] - abs(pick(
+            b, "OilAndGasPropertySuccessfulEffortMethodAccumulatedDepreciationDepletionAndAmortization",
+            "OilAndGasPropertySuccessfulEffortMethodAccumulatedDepreciationDepletionAmortizationAndImpairment") or 0.0)
+    if full is None and se is None:
+        full = pick(b, "CapitalizedCostsOilAndGasProducingActivitiesNet", "OilAndGasPropertyTotalEvaluatedPropertiesNet")
+    og = [v for v in (full, se, b.get("MineralPropertiesNet")) if v is not None]
+    og_added = False
+    if og and sum(og) > 0:
+        if nppe is None:
+            nppe, og_added = sum(og), True
+        elif sum(og) > nppe:
+            nppe, og_added = nppe + sum(og), True
     lease_nc_in = False
     ltd = pick(b, "LongTermDebtNoncurrent")
     if ltd is None and "LongTermDebtAndCapitalLeaseObligations" in b:
@@ -177,14 +208,17 @@ def balance(b, cl):
     else:
         sh, src = None, ""
     return dict(ca=b["AssetsCurrent"], cl=b.get("LiabilitiesCurrent"), cash=cash, std=std,
-                nppe=nppe, debt=std + ltd, pref=pref, mino=mino, shares=sh, shares_src=src)
+                nppe=nppe, debt=std + ltd, pref=pref, mino=mino, shares=sh, shares_src=src, og_added=og_added)
+
+
+BAD = set()
 
 
 def near(facts, target, qtrs, cutoff, tol=7):
     """Latest-accepted value for a period ending near target, filed before cutoff."""
     best = None
     for d, q, v, acc, a in facts:
-        if q == qtrs and acc < cutoff and abs((d - target).days) <= tol:
+        if q == qtrs and acc < cutoff and abs((d - target).days) <= tol and a not in BAD:
             if best is None or acc > best[0]:
                 best = (acc, v)
     return None if best is None else best[1]
@@ -214,6 +248,23 @@ def main():
     data, out = sys.argv[1], sys.argv[2]
     os.makedirs(out, exist_ok=True)
     subs, bal, cls, flow = load(data)
+    sizes = defaultdict(list)
+    for a, b in bal.items():
+        total = b.get("Assets", b.get("AssetsCurrent"))
+        if total is not None:
+            sizes[subs[a]["cik"]].append((subs[a]["period"], total, a))
+            if total < MIN_ASSETS:
+                BAD.add(a)
+    # Also wrong scale: total assets 100 times off the median of the same
+    # company's other filings within two years
+    for lst in sizes.values():
+        for p, total, a in lst:
+            near_ = sorted(t for q, t, x in lst if x != a and abs((q - p).days) <= 730 and t > 0)
+            if len(near_) >= 2:
+                mid = near_[len(near_) // 2]
+                if total <= 0 or not 0.01 < total / mid < 100:
+                    BAD.add(a)
+    print("filings with wrong scale:", len(BAD), flush=True)
     by_cik = defaultdict(list)
     for a, s in subs.items():
         if a in bal and "AssetsCurrent" in bal[a]:
@@ -223,7 +274,7 @@ def main():
     cols = ["review", "cik", "adsh", "form", "period", "accepted", "oi", "oi_src", "ca", "cl", "cash",
             "std", "nppe", "debt", "pref", "mino", "shares", "shares_src", "wavg_basic", "name"]
     stats = open(f"{out}/build_stats.tsv", "w")
-    stats.write("review\tfilings\twith_oi\tno_oi\tno_prior_ytd\tno_annual\tno_cl\tno_ppe\tno_shares\n")
+    stats.write("review\tfilings\twith_oi\tno_oi\tno_prior_ytd\tno_annual\tscale\tlp\tno_cl\tno_ppe\tno_shares\tog_added\n")
     cache = {}
     for y in range(2011, 2027):
         f = open(f"{out}/figs_{y}.csv", "w", newline="")
@@ -237,16 +288,22 @@ def main():
             cnt = defaultdict(int)
             for c, lst in by_cik.items():
                 a = None
-                for x in reversed(lst):
-                    if subs[x]["accepted"] < cutoff:
-                        a = x
+                for x in lst:          # sorted by acceptance time
+                    if subs[x]["accepted"] >= cutoff:
                         break
+                    if a is None or subs[x]["period"] >= subs[a]["period"]:
+                        a = x
                 if a is None or (R - subs[a]["filed"]).days > 200:
                     continue
                 s = subs[a]
                 cnt["filings"] += 1
                 if a not in cache:
                     oi, src = ttm(flow.get((c, "OperatingIncomeLoss"), []), s, a)
+                    name = re.sub(r"(\s*/[A-Z]{2,3}/?)+$", "", s["name"].strip())
+                    if a in BAD:
+                        oi, src = None, "scale"
+                    elif LP_NAME.search(name):
+                        oi, src = None, "lp"
                     bv = balance(bal[a], cls.get(a, {}))
                     wb = [v for d, q, v, acc, x in flow.get((c, "WeightedAverageNumberOfSharesOutstandingBasic"), [])
                           if x == a and abs((d - s["period"]).days) <= 7]
@@ -262,6 +319,7 @@ def main():
                     cnt["no_ppe"] += 1
                 if bv["shares"] is None and wb is None:
                     cnt["no_shares"] += 1
+                cnt["og_added"] += int(bv["og_added"])
                 fmt = lambda v: "" if v is None else f"{v:.0f}"
                 w.writerow([R.isoformat(), c, a, s["form"], s["period"].isoformat(),
                             s["accepted"].isoformat(sep=" "), fmt(oi), src,
@@ -269,7 +327,7 @@ def main():
                             fmt(bv["debt"]), fmt(bv["pref"]), fmt(bv["mino"]), fmt(bv["shares"]),
                             bv["shares_src"], fmt(wb), s["name"][:40]])
             stats.write("\t".join([R.isoformat()] + [str(cnt[k]) for k in
-                        ("filings", "with_oi", "no_oi", "no_prior_ytd", "no_annual", "no_cl", "no_ppe", "no_shares")]) + "\n")
+                        ("filings", "with_oi", "no_oi", "no_prior_ytd", "no_annual", "scale", "lp", "no_cl", "no_ppe", "no_shares", "og_added")]) + "\n")
             stats.flush()
             print(R, dict(cnt), flush=True)
         f.close()
