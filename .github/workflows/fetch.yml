@@ -1,0 +1,54 @@
+name: fetch-sec
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fetch.yml', 'scripts/extract.py', 'trigger.txt']
+permissions:
+  contents: write
+concurrency:
+  group: fetch-sec
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        year: [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extract
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: python scripts/extract.py ${{ matrix.year }} out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: y${{ matrix.year }}
+          path: out
+          retention-days: 5
+  commit:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Merge and commit
+        run: |
+          mkdir -p data/sub data/num data/stats
+          for d in art/*; do cp -r $d/* data/ 2>/dev/null || true; done
+          echo "run ${{ github.run_id }} result ${{ needs.fetch.result }} $(date -u +%FT%TZ)" > data/last_run.txt
+          ls data/stats >> data/last_run.txt
+          git config user.name "mf-sec-data bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git commit -m "SEC data extract, run ${{ github.run_id }}" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
