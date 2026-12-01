@@ -1,0 +1,27 @@
+name: probe
+on:
+  push:
+    branches: [main]
+    paths: ['probe.txt']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find archive links and peek at one
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: |
+          mkdir -p data
+          curl -sSL -A "$SEC_UA" https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets-archive -o page.html
+          grep -oE 'href="[^"]*archive[^"]*\.zip"' page.html | sort -u | head -80 > data/probe.txt
+          U=$(grep -oE 'href="[^"]*2012q1[^"]*\.zip"' page.html | head -1 | sed 's/href="//;s/"$//')
+          case "$U" in http*) ;; *) U="https://www.sec.gov$U";; esac
+          echo "URL $U" >> data/probe.txt
+          curl -sSL -A "$SEC_UA" "$U" -o a.zip && unzip -l a.zip >> data/probe.txt
+          unzip -p a.zip num.txt | head -1 >> data/probe.txt
+          unzip -p a.zip num.txt | awk -F'\t' 'NR>1 && $3 ~ /^dei/ {c[$2]++} END{for(k in c) print "DEI",k,c[k]}' | sort -k3 -nr | head -20 >> data/probe.txt
+          git config user.name "mf-sec-data bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/probe.txt; git commit -m "probe" && git push
