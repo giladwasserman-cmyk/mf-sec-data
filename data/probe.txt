@@ -1,0 +1,7 @@
+page bytes 53435
+404 53435 https://www.sec.gov/files/dera/data/financial-statement-data-sets-archive/2012q1-archive.zip
+404 53435 https://www.sec.gov/files/dera/data/financial-statement-data-sets/2012q1-archive.zip
+404 53435 https://www.sec.gov/files/dera/data/financial-statement-data-sets-archive/2012q1.zip
+404 53435 https://www.sec.gov/files/financial-statement-data-sets-archive/2012q1-archive.zip
+404 53435 https://www.sec.gov/files/dera/data/fsds-archive/2012q1-archive.zip
+data.json bytes 902682
